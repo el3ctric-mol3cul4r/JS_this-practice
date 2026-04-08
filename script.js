@@ -179,18 +179,23 @@ class ShoppingCart {
   }
 
   addItem(name, price) {
-    // TODO: Push an object { name, price } into this.items
-    // TODO: Return this  ← this is what enables chaining!
-
+    this.items.push({"name": name, "price": price});
+    return this
   }
 
   applyDiscount(percent) {
-    // TODO: Store percent in this.discount
-    // TODO: Return this  ← don't forget!
-
+    this.discount = percent;
+    return this;
   }
 
   getTotal() {
+    let total = 0;
+    for (let i = 0; i < this.items.length; i++) {
+      total += this.items[i].price * (1- this.discount / 100);
+      
+
+    }
+    return total
     // TODO: Loop through this.items and add up all the prices.
     //       Then apply this.discount as a percentage reduction.
     //       Return the final total as a number.
@@ -201,19 +206,19 @@ class ShoppingCart {
 }
 
 // Uncomment to test in the console:
-// const cart = new ShoppingCart();
-// cart.addItem("Pencil", 1.50);
-// cart.addItem("Notebook", 4.00);
-// console.log(cart.getTotal());         // 5.5
+const cart = new ShoppingCart();
+cart.addItem("Pencil", 1.50);
+cart.addItem("Notebook", 4.00);
+console.log(cart.getTotal());         // 5.5
 
-// cart.applyDiscount(10);
-// console.log(cart.getTotal());         // 4.95
+cart.applyDiscount(10);
+console.log(cart.getTotal());         // 4.95
 
 // Chaining version:
-// const cart2 = new ShoppingCart();
-// const total = cart2
-//   .addItem("Pen", 2.00)
-//   .addItem("Ruler", 3.00)
-//   .applyDiscount(20)
-//   .getTotal();
-// console.log(total);                   // 4.0
+const cart2 = new ShoppingCart();
+const total = cart2
+  .addItem("Pen", 2.00)
+  .addItem("Ruler", 3.00)
+  .applyDiscount(20)
+  .getTotal();
+console.log(total);                   // 4.0
